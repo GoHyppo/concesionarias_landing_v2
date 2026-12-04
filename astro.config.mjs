@@ -70,6 +70,10 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     sitemap({
+      // /demo-interactiva/ es un HTML autocontenido en public/ (no una página de
+      // Astro), así que la integración no la ve sola. No tiene links desde el
+      // resto del sitio a propósito (decisión de Tomás, 2026-12-04): se llega por link directo.
+      customPages: [`${SITE}/demo-interactiva/`],
       // El 404 no es una página indexable. /precios/ solo existe si
       // PRICING_PUBLISHED es true (src/lib/site.ts); si no se construye, no hay
       // nada que filtrar.
