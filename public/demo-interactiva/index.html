@@ -2030,6 +2030,9 @@ footer .wrap { padding-top: 20px; padding-bottom: 40px; border-top: 1px solid va
       parts.push("Vive en " + val("localidad").toLowerCase() + ".");
       $("noteText").textContent = parts.join(" ");
       $("noteMeta").textContent = "Guardada en GoChat · " + hhmm() + " · solo la ve el equipo";
+      /* La nota se guarda en el campo nota_vendedor del contacto; si falla, la demo sigue igual */
+      fetch(GC_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accion: "nota", uid: gcId(), texto: parts.join(" ") }) })
+        .catch(function (e) { console.warn("Nota no guardada:", e && e.message); });
       $("note").classList.add("on"); animate($("note"));
     }
     if (st !== S.stage) stage(st); else renderBoard();
