@@ -2055,8 +2055,14 @@ footer .wrap { padding-top: 20px; padding-bottom: 40px; border-top: 1px solid va
       setReplies([{ label: "Empezar de nuevo", main: true, go: gcReset }], "Fin de la demo");
     }
   }
+  var GC_DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
   async function gcTap(bt) {
-    userSay(bt.title);
+    /* "No responder": Lucía no escribe nada y el seguimiento del bot se muestra a la mañana siguiente */
+    if (/^no (responder|contestar)/.test(gcNorm(bt.title))) {
+      var next = new Date(clock.getFullYear(), clock.getMonth(), clock.getDate() + 1, 9, 0, 0);
+      tick((next - clock) / 1000);
+      add(B.divider("Lucía no respondió · " + GC_DAYS[clock.getDay()] + " " + clock.getDate() + " · " + hhmm()));
+    } else userSay(bt.title);
     var my = run, t = add(el("div", "typing", "<i></i><i></i><i></i>"));
     try { var d = await gcCall({ accion: "tocar", titulo: bt.title, payload: bt.payload }); }
     catch (e) { t.remove(); if (my === run) return gcFail(e); return; }
