@@ -11,12 +11,15 @@ interface Props {
   limit?: number;
   headingLevel?: 'h2' | 'h3';
   showCaseLink?: boolean;
+  /** Línea "Resultados publicados... Fuente". Solo /probado-en-garden/ la oculta (decisión de Franco, 2026-12-14). */
+  showSource?: boolean;
 }
 const {
   title = 'Lo que cambió en Grupo Garden',
   limit = 6,
   headingLevel = 'h2',
   showCaseLink = true,
+  showSource = true,
 } = Astro.props;
 const Heading = headingLevel;
 const items = GARDEN_METRICS.slice(0, limit);
@@ -26,10 +29,12 @@ const items = GARDEN_METRICS.slice(0, limit);
   <div class="proof-head">
     <p class="kicker">Caso Grupo Garden · Paraguay</p>
     <Heading class="proof-title">{title}</Heading>
-    <p class="muted small">
-      Resultados publicados en el caso de Grupo Garden, el mayor retailer de vehículos de Paraguay.
-      Fuente: <a href={GARDEN_SOURCE}>hyppo.io/casos/garden</a>.
-    </p>
+    {showSource && (
+      <p class="muted small">
+        Resultados publicados en el caso de Grupo Garden, el mayor retailer de vehículos de Paraguay.
+        Fuente: <a href={GARDEN_SOURCE}>hyppo.io/casos/garden</a>.
+      </p>
+    )}
   </div>
   <ul class="proof-grid">
     {items.map((m) => (

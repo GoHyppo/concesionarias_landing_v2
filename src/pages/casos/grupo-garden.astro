@@ -14,7 +14,7 @@ import GardenProof from '../../components/GardenProof.astro';
 import BrandLogos from '../../components/BrandLogos.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { breadcrumbListSchema, type BreadcrumbItem } from '../../lib/seo';
-import { GARDEN_BRANDS, GARDEN_SOURCE } from '../../lib/garden';
+import { GARDEN_BRANDS, GARDEN_SOURCE, GARDEN_TIMELINE } from '../../lib/garden';
 
 const title = 'Caso Grupo Garden: IA en 10 marcas de autos · ConcesionarIA';
 const description =
@@ -25,15 +25,7 @@ const crumbs: BreadcrumbItem[] = [
   { name: 'Caso Grupo Garden', path: '/casos/grupo-garden/' },
 ];
 
-const timeline = [
-  ['Nov 2025', 'Nissan (arranque)'],
-  ['Dic 2025', 'Fiat'],
-  ['Ene 2026', 'Jeep y Ram'],
-  ['Feb 2026', 'KIA'],
-  ['Mar 2026', 'Chery, MINI y BMW'],
-  ['Abr 2026', 'iCAUR y Chevrolet'],
-  ['May 2026', 'Volvo y Mazda'],
-];
+const timeline = GARDEN_TIMELINE;
 
 const schemas = [breadcrumbListSchema(crumbs)];
 ---

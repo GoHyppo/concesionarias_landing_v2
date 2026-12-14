@@ -196,10 +196,15 @@ const ALLOWED_PERCENTS = new Set(['100', '41', '94']);
 /** Páginas donde los porcentajes son valores del usuario, precios o texto legal. */
 // El 50% del early adopter vive solo en /precios/ (lo exige también el chequeo de montos).
 const PERCENT_EXEMPT = new Set(['/calculadora-roi/', '/precios/', '/privacidad/', '/terminos/']);
+/** Porcentajes extra permitidos solo en una ruta: GARDEN_AGENT_SHARE y GARDEN_SALES_GROWTH de src/lib/garden.ts. */
+const ROUTE_PERCENTS = { '/probado-en-garden/': new Set(['11', '26', '29', '37', '44']) };
 
 /** Voseo frecuente en copy comercial. El sitio usa tuteo neutro. */
 // Formas acentuadas que solo existen en voseo (sin acento son tuteo o neutras).
 // Bordes Unicode: \b de JS es ASCII y partiría "venía" en "vení" + "a".
+/* /probado-en-garden/ es el prólogo de la demo para la audiencia de hyppo.io y va en rioplatense
+   (decisión de Franco, 2026-12-14). El resto del sitio sigue en tuteo. */
+const VOSEO_OK_ROUTES = new Set(['/probado-en-garden/']);
 const VOSEO_ACCENTED = /(?<![\p{L}])(tenés|podés|querés|sabés|hacé|pedí|mirá|contá|escribí|agendá|probá|dejá|vení|andá|decí|calculá|descubrí|conocé|empezá|sumá|usá|leé|completá|reservá|hablá|necesitás|vendés|pensá|recordá|elegís|fijate)(?![\p{L}])/giu;
 
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F2FF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}]/u;
@@ -345,8 +350,8 @@ for (const page of pages.values()) {
     if (target !== route) inbound.set(target, (inbound.get(target) ?? 0) + 1);
   }
 
-  /* voseo */
-  const vos = [...new Set((visible.match(VOSEO_ACCENTED) ?? []).map((v) => v.toLowerCase()))];
+  /* voseo (salvo las rutas escritas en rioplatense a propósito) */
+  const vos = VOSEO_OK_ROUTES.has(route) ? [] : [...new Set((visible.match(VOSEO_ACCENTED) ?? []).map((v) => v.toLowerCase()))];
   if (vos.length) fail(where, `Voseo en el texto visible (usar tuteo): ${vos.join(', ')}`);
 
   /* claims */
@@ -363,7 +368,7 @@ for (const page of pages.values()) {
     const re = /(\d+(?:[.,]\d+)?)\s?%/g;
     let m;
     while ((m = re.exec(visible))) {
-      if (!ALLOWED_PERCENTS.has(m[1])) {
+      if (!ALLOWED_PERCENTS.has(m[1]) && !ROUTE_PERCENTS[route]?.has(m[1])) {
         fail(
           where,
           `Porcentaje fuera de las métricas publicadas de Grupo Garden (${m[0]}): "...${visible.slice(Math.max(0, m.index - 50), m.index + 30)}..."`

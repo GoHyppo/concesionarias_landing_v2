@@ -47,6 +47,17 @@ export const GARDEN_METRICS: GardenMetric[] = [
   },
 ];
 
+/** Lanzamientos por mes, según el caso publicado. Lo usan /casos/grupo-garden/ y /probado-en-garden/. */
+export const GARDEN_TIMELINE: [string, string][] = [
+  ['Nov 2025', 'Nissan (arranque)'],
+  ['Dic 2025', 'Fiat'],
+  ['Ene 2026', 'Jeep y Ram'],
+  ['Feb 2026', 'KIA'],
+  ['Mar 2026', 'Chery, MINI y BMW'],
+  ['Abr 2026', 'iCAUR y Chevrolet'],
+  ['May 2026', 'Volvo y Mazda'],
+];
+
 /** Marcas del grupo que operan con el sistema, según el caso publicado. */
 export const GARDEN_BRANDS = [
   'KIA',
@@ -85,3 +96,26 @@ export const GARDEN_LOGOS = [
   { name: 'Chery', src: '/media/brands/chery.png', width: 311, height: 120 },
   { name: 'iCAUR', src: '/media/brands/icaur.png', width: 676, height: 120 },
 ];
+
+/**
+ * Qué parte de los 0 km vendidos por Garden los compró alguien que antes había hablado con el agente,
+ * por meses desde el arranque de cada marca (no por fecha de calendario, para que no dependa de cuándo
+ * se lea). Fuente: BigQuery, ventas SAP de cada marca (vx-operation.garden_<marca>.ventas_sap) con
+ * lead de Customer.io creado antes de la venta; diciembre 2026 afuera por incompleto. Cálculo del
+ * 2026-12-14. Mes 1 = el mes del arranque si fue antes del día 8, si no el siguiente.
+ * Solo lo usa /probado-en-garden/ (el gate permite estos porcentajes únicamente en esa ruta).
+ */
+export const GARDEN_AGENT_SHARE: { month: number; pct: number }[] = [
+  { month: 1, pct: 11 },
+  { month: 3, pct: 26 },
+  { month: 6, pct: 37 },
+  { month: 9, pct: 44 },
+];
+
+/**
+ * Crecimiento de ventas 0 km del grupo, ene–sep 2026 contra ene–sep 2025 (13.153 contra 10.224, sin iCAUR).
+ * Fuente: reporte "Ventas facturadas SAP-BI" de Jovino Prieto (Garden, 2026-11-02); coincide con nuestro
+ * SAP en sep–dic 2025. Va como contexto del grupo, NO como efecto del agente: el mercado paraguayo de
+ * 0 km creció parecido. Solo lo usa /probado-en-garden/.
+ */
+export const GARDEN_SALES_GROWTH = 29;

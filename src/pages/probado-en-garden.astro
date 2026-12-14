@@ -1,0 +1,595 @@
+---
+/**
+ * /probado-en-garden/ · prólogo de la demo interactiva.
+ *
+ * Se llega desde el botón de hyppo.io/customer-io-y-gochat/ y lleva a
+ * /demo-interactiva/?gochat=1. Igual que la demo, ninguna otra página del sitio
+ * linkea acá, y la demo no linkea de vuelta (decisión de Franco, 2026-12-14).
+ * No apunta a un head term propio: el caso completo es /casos/grupo-garden/.
+ * Números: solo los de src/lib/garden.ts (GARDEN_AGENT_SHARE y GARDEN_SALES_GROWTH solo se muestran acá). Esta página oculta la línea de fuente del
+ * caso y va en rioplatense (las dos cosas, decisión de Franco, 2026-12-14; el gate
+ * la exime del control de voseo). Lepic y Taraborelli van sin números: no hay
+ * resultados publicados de ninguno de los dos.
+ */
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GardenProof from '../components/GardenProof.astro';
+import BrandLogos from '../components/BrandLogos.astro';
+import { breadcrumbListSchema, type BreadcrumbItem } from '../lib/seo';
+import { GARDEN_TIMELINE, GARDEN_AGENT_SHARE, GARDEN_SALES_GROWTH } from '../lib/garden';
+import { DEMO_BOTS, DEMO_BOTS_ENABLED, demoBotHref } from '../lib/demo-bots';
+
+const DEMO_URL = '/demo-interactiva/?gochat=1';
+
+const title = 'Probado en Grupo Garden, antes de la demo · ConcesionarIA';
+const description =
+  'Antes de probar la demo: qué resultados dio el agente de ConcesionarIA en las marcas de Grupo Garden y qué mirar cuando atienda a tu lead.';
+
+const crumbs: BreadcrumbItem[] = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Probado en Grupo Garden', path: '/probado-en-garden/' },
+];
+
+const checks = [
+  { icon: 'clock', title: 'Responde a cualquier hora', text: 'El lead escribe a las 23:40 de un sábado y el agente contesta en el momento, sin esperar al lunes.' },
+  { icon: 'car', title: 'Vende con el catálogo', text: 'Muestra modelos, versiones, ficha técnica y cuotas con botones, sin salir del chat.' },
+  { icon: 'target', title: 'Califica sin interrogar', text: 'Pregunta para cuándo piensa comprar y marca al lead como caliente, tibio o frío.' },
+  { icon: 'database', title: 'Guarda cada dato', text: 'Modelo, versión, forma de pago, test drive, usado y ciudad quedan en la ficha del contacto.' },
+  { icon: 'refresh', title: 'Retoma solo', text: 'Si el lead no contesta, a la mañana siguiente le vuelve a escribir con lo que quedó pendiente.' },
+  { icon: 'users', title: 'Deriva con contexto', text: 'Pasa al vendedor con una nota que resume todo lo hablado, para que no vuelva a preguntar nada.' },
+];
+
+/* Fotos: Renault, del material de marca que compartió Lepic; Ford, del sitio de Ford Taraborelli.
+   Logos: Ford Taraborelli, el de fordtaraborelli.com. Renault Lepic se armó igual (rombo de Renault de
+   Wikimedia Commons + el nombre LEPIC de su tienda oficial en Mercado Libre, pasado a vector) porque
+   Lepic no tiene un logo combinado publicado. */
+const DEALERS = [
+  {
+    name: 'Lepic · Renault',
+    state: 'En marcha desde agosto de 2026',
+    text: 'Concesionaria oficial Renault en Buenos Aires. El agente atiende por WhatsApp a quienes consultan por Plan Rombo y 0 km, y pasa cada lead a su CRM con los datos de la conversación.',
+    photo: '/media/clientes/lepic-renault-kangoo.webp', photoAlt: 'Renault Kangoo Stepway en una ruta junto a un lago', photoW: 1200, photoH: 750,
+    logo: { name: 'Renault Lepic', src: '/media/brands/renault-lepic.png', w: 931, h: 240 },
+  },
+  {
+    name: 'Taraborelli · Ford',
+    state: 'En implementación',
+    text: 'Grupo concesionario Ford. Estamos implementando ConcesionarIA para los leads del Plan de Ahorro Ford: el agente precalifica por WhatsApp y carga cada lead en su CRM con la temperatura y el link a la conversación.',
+    photo: '/media/clientes/taraborelli-ford-ranger.webp', photoAlt: 'Ford Ranger sobre un terreno de piedras', photoW: 720, photoH: 450,
+    logo: { name: 'Ford Taraborelli', src: '/media/brands/ford-taraborelli.png', w: 1828, h: 240 },
+  },
+];
+
+const schemas = [breadcrumbListSchema(crumbs)];
+---
+
+<Layout title={title} description={description} jsonLd={schemas}>
+  <section class="page-hero">
+    <div class="wrap hero-grid">
+      <div>
+      <Breadcrumbs items={crumbs} />
+      <p class="kicker">Antes de la demo</p>
+      <h1>Lo que vas a probar ya atiende a diez marcas de autos</h1>
+      <p class="lead">
+        En la demo vas a ser Lucía, una persona que consulta por un 0 km un sábado a la noche. El agente que le contesta
+        es el mismo sistema que hoy atiende los leads de WhatsApp de Grupo Garden, el mayor retailer de vehículos de
+        Paraguay. Antes de probarlo, esto es lo que ya hizo ahí.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={DEMO_URL} data-cta="prologo-hero">Ir a la demo <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href="#resultados" data-cta="prologo-hero-resultados">Ver los resultados</a>
+      </div>
+      </div>
+      <aside class="garden-card" aria-label="Grupo Garden">
+        <img src="/media/brands/grupo-garden.png" alt="Grupo Garden" width="332" height="240" />
+        <dl>
+          <div><dt>En producción</dt><dd>desde noviembre de 2025</dd></div>
+          <div><dt>Marcas</dt><dd>10, en 7 meses</dd></div>
+          <div><dt>Ventas 0 km</dt><dd>+{GARDEN_SALES_GROWTH}% contra 2025</dd></div>
+          <div><dt>Canal</dt><dd>WhatsApp · Paraguay</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec ventas" aria-labelledby="ventas-h">
+    <div class="wrap">
+      <p class="kicker">En las ventas</p>
+      <h2 id="ventas-h" class="ventas-title">Garden vende más, y cada vez más de esas ventas pasan por el agente</h2>
+      <div class="ventas-grid">
+        <div class="ventas-hero">
+          <p class="ventas-big">+{GARDEN_SALES_GROWTH}%</p>
+          <p class="ventas-big-label">autos 0 km vendidos por Grupo Garden en enero a septiembre de 2026, contra el mismo período de 2025</p>
+        </div>
+        <div class="ventas-chart">
+          <p class="ventas-chart-title">De cada 100 autos vendidos, cuántos los compró alguien que antes habló con el agente</p>
+          <ol class="stairs">
+            {GARDEN_AGENT_SHARE.map((s, i) => (
+              <li class:list={['stair', { last: i === GARDEN_AGENT_SHARE.length - 1 }]}>
+                <span class="stair-pct">{s.pct}%</span>
+                <span class="stair-bar" style={`height:${(s.pct / 50) * 72}%`}></span>
+                <span class="stair-month">Mes {s.month}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <p class="small muted ventas-note">
+        Ventas de 0 km facturadas. Los meses se cuentan desde que arrancó cada marca y el contacto con el agente es
+        anterior a la compra. No todas las marcas llegaron todavía a los nueve meses: ese punto incluye solo las que ya
+        los cumplieron.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="resultados" aria-label="Resultados en Grupo Garden">
+    <div class="wrap">
+      <GardenProof title="Lo que cambió en Grupo Garden" showSource={false} />
+      <div class="brands-wrap"><BrandLogos caption="Grupo Garden y las marcas que operan con el sistema" /></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="validado-h">
+    <div class="wrap rollout">
+      <div class="sec-head">
+        <p class="kicker">Validado marca por marca</p>
+        <h2 id="validado-h">De una marca a diez en siete meses</h2>
+        <p class="lead">
+          Arrancó con Nissan. Cada marca nueva usó los mismos flujos, el mismo esquema de datos y el mismo tablero, así
+          que sumar una marca pasó a ser configuración y no desarrollo.
+        </p>
+      </div>
+      <div class="rollout-grid">
+        <ol class="timeline">
+          {GARDEN_TIMELINE.map(([m, b]) => (
+            <li><span class="t-month">{m}</span><span class="t-brand">{b}</span></li>
+          ))}
+        </ol>
+        <blockquote class="quote">
+          <p>
+            "Antes, el mismo KPI nos daba tres números distintos. Marketing reportaba una cifra, lead management otra y
+            el equipo comercial una tercera. Hoy hay una sola fuente de verdad."
+          </p>
+          <footer class="small muted">Jovino Prieto, Head of Media, Grupo Garden.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint" aria-labelledby="otros-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">En Argentina también</p>
+        <h2 id="otros-h">También trabajamos con Lepic y Taraborelli</h2>
+        <p class="lead">
+          No forman parte del caso de Garden. Son dos concesionarias argentinas con el mismo sistema, adaptado a su marca
+          y a su CRM.
+        </p>
+      </div>
+      <ul class="dealers">
+        {DEALERS.map((d) => (
+          <li class="dealer">
+            <img class="dealer-photo" src={d.photo} alt={d.photoAlt} width={d.photoW} height={d.photoH} loading="lazy" decoding="async" />
+            <div class="dealer-body">
+              <img class="dealer-logo" src={d.logo.src} alt={d.logo.name} width={d.logo.w} height={d.logo.h} loading="lazy" decoding="async" />
+              <p class="dealer-state">{d.state}</p>
+              <h3>{d.name}</h3>
+              <p>{d.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="mirar-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Qué mirar en la demo</p>
+        <h2 id="mirar-h">Seis cosas que el agente tiene que hacer bien</h2>
+        <p class="lead">
+          Cada opción que elijas va al agente real en GoChat. Al costado vas a ver cómo se llena la ficha del lead y qué
+          ve el equipo de ventas.
+        </p>
+      </div>
+      <ul class="checks">
+        {checks.map((c, i) => (
+          <li class="check">
+            <span class="check-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3><Icon name={c.icon} /> {c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {DEMO_BOTS_ENABLED && DEMO_BOTS.length > 0 && (
+    <section class="sec sec-tint" aria-labelledby="real-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Con una concesionaria real</p>
+          <h2 id="real-h">Escribile al agente de una marca de Garden</h2>
+          <p class="lead">
+            Si querés comparar, estos son los agentes que atienden hoy por WhatsApp a marcas de Grupo Garden en
+            Paraguay. Preguntá por un modelo, por financiación o por un test drive.
+          </p>
+        </div>
+        <ul class="bots">
+          {DEMO_BOTS.map((bot) => (
+            <li>
+              <a class="bot" href={demoBotHref(bot)} target="_blank" rel="noopener" data-wa={`prologo-bot-${bot.brand.toLowerCase()}`}>
+                <span class="logo-tile">
+                  <img src={bot.logo} alt={`Logo de ${bot.brand}`} width={bot.logoWidth} height={bot.logoHeight} loading="lazy" decoding="async" />
+                </span>
+                <span class="bot-cta"><Icon name="message" /> Escribir al agente de {bot.brand}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="small muted note">Estas conversaciones las atiende la operación real de cada marca en Paraguay.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Ahora probalo vos</h2>
+          <p>Elegí qué responde Lucía en cada paso y mirá cómo el agente la lleva hasta el vendedor.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={DEMO_URL} data-cta="prologo-final">Ir a la demo <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-grid {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 1000px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 56px;
+    }
+  }
+  .garden-card {
+    padding: 24px;
+    border: 1px solid var(--vidrio);
+    border-radius: 20px;
+    background: var(--blanco);
+    max-width: 380px;
+  }
+  .garden-card img {
+    display: block;
+    width: 132px;
+    height: auto;
+    margin-bottom: 18px;
+  }
+  .garden-card dl {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .garden-card dl > div {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--vidrio);
+  }
+  .garden-card dt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pizarra);
+    padding-top: 2px;
+  }
+  .garden-card dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--noche);
+  }
+  .page-hero .btn-row {
+    margin-top: 28px;
+  }
+  .brands-wrap {
+    margin-top: 40px;
+  }
+  .rollout-grid {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .rollout-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .ventas {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--vidrio);
+  }
+  .ventas-title {
+    max-width: 22ch;
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    line-height: 1.08;
+    margin: 0 0 40px;
+  }
+  .ventas-grid {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .ventas-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 64px;
+    }
+  }
+  .ventas-big {
+    margin: 0;
+    font-size: clamp(5rem, 14vw, 9.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--noche);
+  }
+  .ventas-big-label {
+    margin: 16px 0 0;
+    max-width: 34ch;
+    font-size: 1.05rem;
+    color: var(--pizarra);
+  }
+  .ventas-chart {
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--noche);
+    color: var(--blanco);
+  }
+  .ventas-chart-title {
+    margin: 0 0 20px;
+    max-width: 40ch;
+    font-weight: 600;
+    color: var(--blanco);
+  }
+  .stairs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    height: 260px;
+    align-items: end;
+  }
+  .stair {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 8px;
+  }
+  .stair-pct {
+    font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--capa-2-noche, var(--vidrio));
+  }
+  .stair.last .stair-pct {
+    color: var(--blanco);
+  }
+  .stair-bar {
+    display: block;
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    background: rgba(255, 255, 255, 0.28);
+  }
+  .stair.last .stair-bar {
+    background: var(--blanco);
+  }
+  .stair-month {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--capa-2-noche, var(--vidrio));
+  }
+  .ventas-note {
+    margin-top: 24px;
+    max-width: 80ch;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--vidrio);
+  }
+  .timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    padding: 10px 0 10px 20px;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 17px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--noche);
+  }
+  .t-month {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--pizarra);
+    padding-top: 2px;
+  }
+  .t-brand {
+    font-weight: 600;
+    color: var(--noche);
+  }
+  .quote {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .quote p {
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .quote footer {
+    margin-top: 8px;
+  }
+  .sec-tint {
+    background: var(--blanco);
+  }
+  .dealers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 900px) {
+    .dealers {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .dealer {
+    border: 1px solid var(--vidrio);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--escarcha);
+  }
+  .dealer-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .dealer-body {
+    padding: 24px;
+  }
+  .dealer-logo {
+    display: block;
+    height: 40px;
+    width: auto;
+    max-width: 100%;
+    margin: 4px 0 22px;
+  }
+  .dealer-state {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pizarra);
+  }
+  .dealer h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+  }
+  .dealer p:last-child {
+    margin: 0;
+    color: var(--pizarra);
+  }
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .checks {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .checks {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .check {
+    position: relative;
+    padding: 24px;
+    border: 1px solid var(--vidrio);
+    border-radius: 16px;
+    background: var(--blanco);
+  }
+  .check-n {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--pizarra);
+  }
+  .check h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    margin: 0 40px 8px 0;
+  }
+  .check h3 :global(svg) {
+    flex: none;
+    color: var(--acero);
+  }
+  .check p {
+    margin: 0;
+    color: var(--pizarra);
+    font-size: 0.95rem;
+  }
+  .bots {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  .bot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+  .bot:hover {
+    border-color: var(--noche);
+    color: var(--ink);
+  }
+  .bot-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .note {
+    margin-top: 20px;
+    max-width: 80ch;
+  }
+</style>
