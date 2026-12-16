@@ -54,13 +54,60 @@ const DEALERS = [
 /* Slide de GoChat: mismo contenido que la presentación de GoChat de Hyppo (nov-2026) y /producto/, sin números
    (el sitio solo muestra métricas del caso Garden). La bandeja es una maqueta ilustrativa. */
 const GOCHAT_STEPS = [
-  { t: 'WhatsApp oficial', d: 'Funciona sobre la API oficial de WhatsApp Business, con el número de tu concesionaria. Sin celulares prendidos ni aplicaciones no oficiales.' },
-  { t: 'Una sola bandeja', d: 'WhatsApp, Instagram, Messenger y el chat de tu sitio llegan al mismo lugar, con app para la compu y el celular.' },
-  { t: 'IA con tu información', d: 'El agente entiende qué busca el cliente y le contesta con tu catálogo, tus precios y tus planes, en segundos y a cualquier hora.' },
-  { t: 'Bot y vendedor en el mismo chat', d: 'Cuando el lead está listo, pasa al vendedor con el resumen de la charla. El cliente nunca cambia de chat ni repite nada.' },
-  { t: 'Cada mensaje queda como dato', d: 'Modelo, forma de pago y temperatura quedan en la ficha del lead y viajan a tu CRM y a Customer.io para el seguimiento.' },
-];
-const GOCHAT_TAGS = ['API oficial de WhatsApp Business', 'Plataforma propia de Hyppo', 'API y webhooks', 'Elegís el modelo de IA'];
+  { t: 'Canales oficiales', d: 'WhatsApp entra por la API oficial de WhatsApp Business, con el número de tu concesionaria: sin celulares prendidos ni aplicaciones no oficiales. Instagram, Messenger y el chat del sitio, también.' },
+  { t: 'GoChat en el medio', d: 'La plataforma propia de Hyppo recibe todo en una sola bandeja y corre los flujos de cada marca.' },
+  { t: 'IA con tu información', d: 'El agente responde con tu catálogo, tus precios y tus planes, a cualquier hora. Elegís el proveedor de IA.' },
+  { t: 'Vendedor en el momento justo', d: 'Cuando el lead está listo, se asigna al vendedor con el resumen. Lo atiende desde la compu o el celular.' },
+  { t: 'Conectado a tus sistemas', d: 'Cada dato viaja a tu CRM, a Customer.io y al ERP por API y webhooks, para seguir y medir cada lead.' },
+]
+
+/* Lo que trae GoChat: presentación de GoChat (nov-2026) y la doc publicada en gochat.ar/docs (canales, bandeja,
+   difusiones, tickets, integraciones). Sin Mercado Libre: no está en la doc publicada y no aplica a concesionarias. */
+const GOCHAT_FEATURES = [
+  { icon: 'layers', t: 'Flujos sin código', d: 'Constructor visual con condiciones, variables y sub-flujos que se reusan entre marcas.' },
+  { icon: 'users', t: 'Asignación y notas', d: 'Reglas para repartir conversaciones entre vendedores, con etiquetas y notas internas.' },
+  { icon: 'check', t: 'Tickets y tareas', d: 'Lo que no se resuelve en el momento queda asignado y con estado hasta cerrarse.' },
+  { icon: 'megaphone', t: 'Envíos masivos', d: 'Campañas por WhatsApp con plantillas aprobadas, segmentación y programación.' },
+  { icon: 'message', t: 'App para el equipo', d: 'La bandeja en la compu y en el celular, para que el vendedor conteste desde donde esté.' },
+  { icon: 'chart', t: 'Métricas', d: 'Tiempo de respuesta y conversaciones por canal y por vendedor.' },
+] as const;
+const GOCHAT_CHANNELS = ['WhatsApp', 'Instagram', 'Messenger', 'TikTok', 'Telegram', 'Chat web', 'SMS', 'Voz'];
+
+/* Las tres capas: mismo contenido que /producto/, resumido para que cada capa entre en una pantalla. */
+const LAYERS = [
+  {
+    id: 'conversacion', n: '01', short: 'Conversación', icon: 'message',
+    title: 'Un agente que atiende WhatsApp como tu mejor vendedor',
+    points: [
+      'Detecta modelo, versión, presupuesto, forma de pago y urgencia sin que el lead llene un formulario.',
+      'Manda catálogos, planes de financiación, fichas en PDF y la ubicación del salón.',
+      'Reconoce las intenciones que valen: test drive, crédito, precio.',
+      'Si un vendedor no contesta a tiempo, avisa y reasigna el lead.',
+    ],
+  },
+  {
+    id: 'datos', n: '02', short: 'Datos y automatización', icon: 'database',
+    title: 'Cada conversación se vuelve un dato que dispara el seguimiento justo',
+    points: [
+      'Score del lead: Hot, Warm o Cold según cuándo piensa comprar.',
+      'Seguimientos según lo que hace el cliente, no un recordatorio fijo.',
+      'Si promete una fecha ("te contesto el martes"), ese día se le escribe.',
+      'Test drive con recordatorios al cliente y aviso al vendedor.',
+      'Una sola ficha por cliente entre WhatsApp, formularios, CRM y ERP; si deja de responder, sigue por email.',
+    ],
+  },
+  {
+    id: 'gestion', n: '03', short: 'Gestión', icon: 'chart',
+    title: 'Dashboards para ver el embudo entero, del clic a la factura',
+    points: [
+      'Embudo por etapa, con dónde cae cada lead.',
+      'Ranking de vendedores con ventas y tiempos de respuesta.',
+      'Cada venta atribuida a la campaña, el canal y el portal que la trajo.',
+      'Leads dormidos agrupados por motivo, listos para reactivar.',
+      'Objeciones, intereses y competidores que aparecen en los chats, y un asistente que responde preguntas sobre los datos.',
+    ],
+  },
+] as const;
 
 const schemas = [breadcrumbListSchema(crumbs)];
 ---
@@ -111,47 +158,132 @@ const schemas = [breadcrumbListSchema(crumbs)];
             </li>
           ))}
         </ol>
-        <ul class="gc-tags">
-          {GOCHAT_TAGS.map((t) => <li>{t}</li>)}
-        </ul>
         <p class="gc-bridge">
           <a href="#ventas" data-cta="prologo-gochat-garden">No es una maqueta: es lo que usa Grupo Garden en sus diez marcas <Icon name="arrow" /></a>
         </p>
       </div>
 
-      <div class="gc-mock" id="gc-mock" data-step="1" role="tabpanel" aria-label="Maqueta de la bandeja de GoChat">
-        <div class="gm-top">
-          <span class="gm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="gm-app">GoChat · Bandeja</span>
-          <span class="gm-badge" data-hl="1">WhatsApp Business · API oficial</span>
+      <div class="gc-mock gd" id="gc-mock" data-step="1" role="tabpanel" aria-label="Diagrama de cómo se conecta GoChat">
+        <div class="gd-col gd-in" data-hl="1">
+          <p class="gd-label">Canales</p>
+          <span class="gd-node gd-wa">WhatsApp <small>API oficial</small></span>
+          <span class="gd-node">Instagram</span>
+          <span class="gd-node">Messenger</span>
+          <span class="gd-node">Chat del sitio</span>
         </div>
-        <div class="gm-body">
-          <ul class="gm-list" data-hl="2" aria-hidden="true">
-            <li class="gm-conv active"><span class="gm-av">LG</span><span><b>Lucía G.</b><small>Busco una SUV 0 km…</small></span><em class="ch ch-wa">WA</em></li>
-            <li class="gm-conv" data-from="2"><span class="gm-av">DR</span><span><b>Diego R.</b><small>¿Toman usados?</small></span><em class="ch ch-ig">IG</em></li>
-            <li class="gm-conv" data-from="2"><span class="gm-av">MP</span><span><b>Martín P.</b><small>Precio de la versión full</small></span><em class="ch ch-ms">MSG</em></li>
-            <li class="gm-conv" data-from="2"><span class="gm-av">CM</span><span><b>Carla M.</b><small>Quiero un test drive</small></span><em class="ch ch-web">WEB</em></li>
-          </ul>
-          <div class="gm-chat" aria-hidden="true">
-            <p class="gm-sys">Nueva conversación por WhatsApp · sábado 22:41</p>
-            <p class="msg in">Hola! Busco una SUV 0 km, ¿tienen financiación?</p>
-            <div class="msg out" data-from="3" data-hl="3">
-              ¡Hola Lucía! Sí, tenemos planes en cuotas fijas. Te paso las opciones. ¿Para cuándo pensás comprar?
-              <span class="gm-file">Planes de financiación · PDF</span>
-              <small>Agente IA · respondió en segundos</small>
-            </div>
-            <p class="msg in" data-from="4">Este mes, si me cierra la cuota.</p>
-            <p class="gm-sys gm-handoff" data-from="4" data-hl="4">Pasó a Martín · Ventas · con el resumen</p>
-            <p class="gm-note" data-from="4" data-hl="4"><b>Nota interna:</b> busca SUV, quiere financiar, compra este mes.</p>
+        <span class="gd-link" data-hl="1 2" aria-hidden="true"><i></i></span>
+        <div class="gd-col gd-hub" data-hl="2 3">
+          <p class="gd-label">GoChat</p>
+          <span class="gd-node gd-core" data-hl="2">Bandeja única <small>y flujos por marca</small></span>
+          <span class="gd-node gd-core" data-hl="3">Agente de IA <small>con tu catálogo y precios</small></span>
+        </div>
+        <span class="gd-link" data-hl="4 5" aria-hidden="true"><i></i></span>
+        <div class="gd-col gd-out">
+          <p class="gd-label">Destino</p>
+          <span class="gd-node" data-hl="4">Vendedor <small>app web y celular</small></span>
+          <span class="gd-node" data-hl="5">CRM</span>
+          <span class="gd-node" data-hl="5">Customer.io</span>
+          <span class="gd-node" data-hl="5">ERP <small>API y webhooks</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark slide gmore" id="gochat-todo" data-slide="GoChat completo" aria-labelledby="gmore-h">
+    <div class="wrap">
+      <div class="gmore-head">
+        <div>
+          <p class="kicker">GoChat · una plataforma completa</p>
+          <h2 id="gmore-h">Además, todo lo que necesita el equipo</h2>
+        </div>
+        <ul class="gmore-channels" aria-label="Canales">
+          {GOCHAT_CHANNELS.map((c, i) => <li style={`--i:${i}`}>{c}</li>)}
+        </ul>
+      </div>
+      <ul class="gmore-grid">
+        {GOCHAT_FEATURES.map((f, i) => (
+          <li class="gmore-tile" style={`--i:${i}`}>
+            <span class="gmore-ico"><Icon name={f.icon} /></span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec slide capas" id="capas" data-slide="Tres capas" aria-labelledby="capas-h">
+    <div class="wrap">
+      <div class="capas-head">
+        <div>
+          <p class="kicker">ConcesionarIA · producto</p>
+          <h2 id="capas-h">Arriba de GoChat, tres capas para vender más</h2>
+        </div>
+        <div class="capas-tabs" role="tablist" aria-label="Capas del producto">
+          {LAYERS.map((l, i) => (
+            <button class="capa-tab" type="button" role="tab" id={`tab-${l.id}`} aria-controls={`panel-${l.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-capa={l.id}>
+              <span class="capa-n">{l.n}</span> {l.short}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="capa-stack">
+      {LAYERS.map((l, i) => (
+        <div class="capa-panel" id={`panel-${l.id}`} role="tabpanel" aria-labelledby={`tab-${l.id}`} hidden={i !== 0}>
+          <div class="capa-copy">
+            <h3>{l.title}</h3>
+            <ul class="capa-points">
+              {l.points.map((pt) => <li><Icon name="check" /> <span>{pt}</span></li>)}
+            </ul>
           </div>
-          <dl class="gm-card" data-hl="5" aria-hidden="true">
-            <div><dt>Modelo</dt><dd data-from="3">SUV 0 km</dd></div>
-            <div><dt>Pago</dt><dd data-from="3">Financiado</dd></div>
-            <div><dt>Compra</dt><dd data-from="4">Este mes</dd></div>
-            <div><dt>Temperatura</dt><dd data-from="5" class="hot">Hot</dd></div>
-            <p class="gm-sync" data-from="5">Enviado al CRM y a Customer.io</p>
-          </dl>
+          <div class="capa-visual" aria-hidden="true">
+            {l.id === 'conversacion' && (
+              <div class="cv-conv">
+                <p class="cv-k">Lo que detecta</p>
+                <ul class="cv-chips">
+                  <li>Modelo</li><li>Versión</li><li>Presupuesto</li><li>Forma de pago</li><li>Cuándo compra</li>
+                </ul>
+                <p class="cv-k">Lo que manda</p>
+                <ul class="cv-chips cv-chips-dark">
+                  <li>Catálogo</li><li>Planes</li><li>Ficha en PDF</li><li>Ubicación del salón</li>
+                </ul>
+                <p class="cv-k">Intenciones que avisa</p>
+                <ul class="cv-chips">
+                  <li>Test drive</li><li>Crédito</li><li>Precio</li>
+                </ul>
+                <p class="cv-alert"><Icon name="bell" /> Vendedor sin responder a tiempo · lead reasignado</p>
+              </div>
+            )}
+            {l.id === 'datos' && (
+              <div class="cv-data">
+                <div class="cv-lead">
+                  <span class="cv-av">LG</span>
+                  <span><b>Lucía G.</b><small>WhatsApp · formulario web · CRM</small></span>
+                  <span class="cv-score">Hot</span>
+                </div>
+                <ol class="cv-flow">
+                  <li><b>Hoy</b> Ficha del modelo y planes</li>
+                  <li><b>Martes</b> Le escribimos: lo prometió ella</li>
+                  <li><b>Test drive</b> Recordatorio a Lucía y aviso a Martín</li>
+                  <li><b>Si no responde</b> Sigue por email</li>
+                </ol>
+              </div>
+            )}
+            {l.id === 'gestion' && (
+              <div class="cv-dash">
+                <p class="cv-dash-t">Embudo del mes <small>ilustrativo</small></p>
+                <ul class="cv-funnel">
+                  <li style="--w:100%"><span>Leads</span></li>
+                  <li style="--w:74%"><span>Respondieron</span></li>
+                  <li style="--w:46%"><span>Test drive</span></li>
+                  <li style="--w:22%"><span>Venta</span></li>
+                </ul>
+                <p class="cv-ask"><Icon name="sparkles" /> ¿Qué campaña trajo más ventas este mes?</p>
+              </div>
+            )}
+          </div>
         </div>
+      ))}
       </div>
     </div>
   </section>
@@ -325,6 +457,33 @@ const schemas = [breadcrumbListSchema(crumbs)];
     if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
   });
 
+  /* Tres capas: pestañas accesibles (clic y flechas izquierda/derecha) */
+  const capaTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.capa-tab'));
+  const pickCapa = (tab: HTMLButtonElement) => {
+    capaTabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+      if (panel) panel.hidden = !on;
+    });
+  };
+  capaTabs.forEach((t, i) => {
+    t.tabIndex = i === 0 ? 0 : -1;
+    t.addEventListener('click', () => pickCapa(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      e.stopPropagation();
+      const n = capaTabs[(i + (e.key === 'ArrowRight' ? 1 : capaTabs.length - 1)) % capaTabs.length];
+      pickCapa(n);
+      n.focus();
+    });
+  });
+  /* Las fichas de GoChat entran escalonadas cuando la slide aparece */
+  const gmore = document.getElementById('gochat-todo');
+  if (gmore) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { gmore.classList.add('in'); o.disconnect(); } }), { threshold: 0.3 }).observe(gmore);
+
   /* GoChat: cada paso muestra una parte de la bandeja. Avanza solo mientras la slide está a la vista,
      hasta que la persona toca un paso; con movimiento reducido no avanza solo. */
   const gcSection = document.getElementById('gochat');
@@ -339,8 +498,7 @@ const schemas = [breadcrumbListSchema(crumbs)];
       step = n;
       mock.dataset.step = String(n);
       tabs.forEach((t) => t.setAttribute('aria-selected', String(Number(t.dataset.step) === n)));
-      mock.querySelectorAll<HTMLElement>('[data-from]').forEach((el) => el.classList.toggle('on', Number(el.dataset.from) <= n));
-      mock.querySelectorAll<HTMLElement>('[data-hl]').forEach((el) => el.classList.toggle('hl', Number(el.dataset.hl) === n));
+      mock.querySelectorAll<HTMLElement>('[data-hl]').forEach((el) => el.classList.toggle('hl', (el.dataset.hl || '').split(' ').includes(String(n))));
     };
     const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; gcSection.classList.remove('playing'); };
     const play = () => {
@@ -495,36 +653,7 @@ const schemas = [breadcrumbListSchema(crumbs)];
     .gc-title { order: 2; }
     .gc-mock { order: 3; }
     .gc-steps { order: 4; }
-    .gc-tags { order: 5; }
     .gc-bridge { order: 6; }
-  }
-  @media (max-width: 699px) {
-    .gm-dots,
-    .gm-app,
-    .gm-av,
-    .gm-conv small {
-      display: none;
-    }
-    .gm-badge {
-      margin-left: 0;
-    }
-    .gm-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 8px;
-    }
-    .gm-conv {
-      grid-template-columns: auto auto;
-      padding: 4px 8px;
-    }
-    .gm-chat {
-      min-height: 0;
-    }
-    .gm-badge {
-      font-size: 0.58rem;
-      white-space: nowrap;
-    }
   }
   .gc-title {
     max-width: 18ch;
@@ -601,24 +730,6 @@ const schemas = [breadcrumbListSchema(crumbs)];
       width: 100%;
     }
   }
-  .gc-tags {
-    list-style: none;
-    margin: 18px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .gc-tags li {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--pizarra);
-    border: 1px solid var(--vidrio);
-    border-radius: 999px;
-    padding: 4px 10px;
-  }
   .gc-bridge {
     margin-top: 20px;
     font-weight: 600;
@@ -629,249 +740,521 @@ const schemas = [breadcrumbListSchema(crumbs)];
     gap: 8px;
     color: var(--noche);
   }
-  /* Maqueta de la bandeja */
-  .gc-mock {
+  /* Diagrama: canales → GoChat → destino. El paso activo resalta sus nodos y hace correr el conector. */
+  .gd {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
     border-radius: 18px;
     background: var(--blanco);
     border: 1px solid var(--vidrio);
-    box-shadow: 0 30px 60px -30px rgba(11, 31, 58, 0.35);
-    overflow: hidden;
-    font-size: 0.82rem;
-  }
-  .gm-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    background: var(--noche);
-    color: var(--blanco);
-  }
-  .gm-dots {
-    display: inline-flex;
-    gap: 5px;
-  }
-  .gm-dots i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--capa-3-noche);
-  }
-  .gm-app {
-    font-weight: 600;
-  }
-  .gm-badge {
-    margin-left: auto;
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--line-dark);
-    color: var(--capa-2-noche);
-  }
-  .gm-body {
-    display: grid;
-    grid-template-columns: 1fr;
-    min-height: 0;
+    box-shadow: 0 30px 60px -30px rgba(11, 31, 58, 0.3);
   }
   @media (min-width: 700px) {
-    .gm-body {
-      grid-template-columns: 190px minmax(0, 1fr) 150px;
+    .gd {
+      grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.1fr) 40px minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      padding: 24px;
     }
   }
-  .gm-list {
-    list-style: none;
-    margin: 0;
-    padding: 8px;
-    border-bottom: 1px solid var(--escarcha);
+  .gd-col {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px dashed transparent;
+    transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
   }
-  @media (min-width: 700px) {
-    .gm-list {
-      display: block;
-      border-bottom: 0;
-      border-right: 1px solid var(--escarcha);
+  .gd-col.hl {
+    border-color: var(--acero);
+    background: var(--escarcha);
+  }
+  @media (max-width: 699px) {
+    .gd-in,
+    .gd-out,
+    .gd-hub {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gd-label {
+      grid-column: 1 / -1;
+    }
+    .gd-node.hl,
+    .gd-in.hl .gd-wa {
+      transform: none;
     }
   }
-  .gm-conv {
-    display: grid;
-    grid-template-columns: 28px 1fr auto;
-    gap: 8px;
-    align-items: center;
-    padding: 8px;
-    border-radius: 10px;
-  }
-  .gm-conv.active {
-    background: var(--escarcha);
-  }
-  .gm-conv b {
-    display: block;
-    font-size: 0.8rem;
-  }
-  .gm-conv small {
-    display: block;
-    color: var(--pizarra);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 92px;
-  }
-  .gm-av {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--vidrio);
-    color: var(--noche);
-    font-size: 0.65rem;
-    font-weight: 700;
-  }
-  .ch {
-    font-style: normal;
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--escarcha);
-    color: var(--pizarra);
-  }
-  .gm-chat {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: linear-gradient(var(--escarcha), var(--escarcha)) padding-box;
-    min-height: clamp(220px, 40vh, 330px);
-  }
-  .gm-sys {
-    align-self: center;
-    margin: 0;
+  .gd-label {
+    margin: 0 0 2px;
     font-family: var(--mono);
     font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     color: var(--acero);
   }
-  .msg {
-    margin: 0;
-    max-width: 82%;
-    padding: 8px 11px;
-    border-radius: 12px;
-    line-height: 1.4;
-  }
-  .msg.in {
-    align-self: flex-start;
-    background: var(--blanco);
+  .gd-node {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 10px;
     border: 1px solid var(--vidrio);
+    background: var(--blanco);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--noche);
+    transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
   }
-  .msg.out {
-    align-self: flex-end;
+  .gd-node small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.74rem;
+    color: var(--pizarra);
+  }
+  .gd-core {
+    padding: 14px;
+  }
+  .gd-hub .gd-label {
+    font-weight: 700;
+    color: var(--noche);
+  }
+  .gd-in.hl .gd-wa,
+  .gd-node.hl {
+    background: var(--noche);
+    border-color: var(--noche);
+    color: var(--blanco);
+    transform: scale(1.03);
+  }
+  .gd-in.hl .gd-wa small,
+  .gd-node.hl small {
+    color: var(--capa-2-noche);
+  }
+  .gd-link {
+    position: relative;
+    height: 28px;
+    justify-self: center;
+    width: 2px;
+    background: var(--vidrio);
+    overflow: hidden;
+  }
+  @media (min-width: 700px) {
+    .gd-link {
+      height: 2px;
+      width: 100%;
+    }
+  }
+  .gd-link i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 10px;
+    background: var(--noche);
+    opacity: 0;
+  }
+  @media (min-width: 700px) {
+    .gd-link i {
+      width: 12px;
+      height: 2px;
+    }
+  }
+  .gd-link.hl {
+    background: var(--acero);
+  }
+  .gd-link.hl i {
+    opacity: 1;
+    animation: gd-run-v 1.1s linear infinite;
+  }
+  @media (min-width: 700px) {
+    .gd-link.hl i {
+      animation-name: gd-run-h;
+    }
+  }
+  @keyframes gd-run-v {
+    from { transform: translateY(-10px); }
+    to { transform: translateY(28px); }
+  }
+  @keyframes gd-run-h {
+    from { transform: translateX(-12px); }
+    to { transform: translateX(40px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-link.hl i {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  /* ---- GoChat completo ---- */
+  .gmore-head {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 28px;
+    align-items: end;
+  }
+  @media (min-width: 1000px) {
+    .gmore-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .gmore-head h2 {
+    margin: 0;
+  }
+  .gmore-channels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  @media (min-width: 1000px) {
+    .gmore-channels {
+      justify-content: flex-end;
+    }
+  }
+  .gmore-channels li {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line-dark);
+    color: var(--blanco);
+  }
+  .gmore-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .gmore-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .gmore-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .gmore-tile {
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line-dark);
+    background: rgba(255, 255, 255, 0.04);
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .gmore-tile:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+  }
+  .gmore-ico {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--blanco);
+    color: var(--noche);
+    margin-bottom: 12px;
+  }
+  .gmore-tile h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: var(--blanco);
+  }
+  .gmore-tile p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--capa-2-noche);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gmore .gmore-tile,
+    .gmore .gmore-channels li {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .gmore.in .gmore-tile,
+    .gmore.in .gmore-channels li {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.45s var(--ease) calc(var(--i) * 70ms), transform 0.45s var(--ease) calc(var(--i) * 70ms),
+        background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .gmore.in .gmore-tile:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* ---- Tres capas ---- */
+  .capas {
+    background: var(--blanco);
+  }
+  .capas-head {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 28px;
+    align-items: end;
+  }
+  @media (min-width: 1000px) {
+    .capas-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+  .capas-head h2 {
+    margin: 0;
+    max-width: 20ch;
+  }
+  .capas-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--escarcha);
+    border: 1px solid var(--vidrio);
+    justify-self: start;
+  }
+  .capa-tab {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--pizarra);
+    cursor: pointer;
+  }
+  .capa-tab[aria-selected='true'] {
     background: var(--noche);
     color: var(--blanco);
   }
-  .msg.out small {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.66rem;
-    color: var(--capa-2-noche);
-  }
-  .gm-file {
-    display: block;
-    margin-top: 8px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.12);
+  .capa-n {
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-weight: 400;
+    opacity: 0.7;
   }
-  .gm-handoff {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--blanco);
-    border: 1px solid var(--vidrio);
-    color: var(--noche);
-  }
-  .gm-note {
-    margin: 0;
-    padding: 8px 11px;
-    border-radius: 10px;
-    border: 1px dashed var(--acero);
-    color: var(--pizarra);
-    background: var(--blanco);
-  }
-  .gm-card {
-    margin: 0;
-    padding: 12px;
-    border-top: 1px solid var(--escarcha);
+  .capa-panel {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
+    gap: 28px;
+    align-items: center;
+    animation: capa-in 0.35s var(--ease);
   }
-  .gm-card .gm-sync {
-    grid-column: 1 / -1;
+  /* Las tres capas ocupan la misma celda: el alto no cambia al cambiar de pestaña */
+  .capa-stack {
+    display: grid;
   }
-  @media (min-width: 700px) {
-    .gm-card {
-      display: block;
-      border-top: 0;
-      border-left: 1px solid var(--escarcha);
+  .capa-stack > .capa-panel {
+    grid-area: 1 / 1;
+  }
+  .capa-panel[hidden] {
+    display: grid;
+    visibility: hidden;
+    animation: none;
+  }
+  @keyframes capa-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
     }
   }
-  .gm-card div {
-    padding: 6px 0;
-    border-bottom: 1px solid var(--escarcha);
+  @media (min-width: 1000px) {
+    .capa-panel {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: 48px;
+    }
   }
-  .gm-card dt {
+  .capa-copy h3 {
+    margin: 0 0 14px;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.2;
+  }
+  .capa-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .capa-points li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    color: var(--pizarra);
+    line-height: 1.5;
+  }
+  .capa-points :global(svg) {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--estado-ok);
+  }
+  .capa-visual {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--escarcha);
+    border: 1px solid var(--vidrio);
+    font-size: 0.86rem;
+  }
+  .cv-k,
+  .cv-dash-t small {
+    display: block;
     font-family: var(--mono);
-    font-size: 0.6rem;
+    font-size: 0.64rem;
+    font-weight: 400;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--acero);
   }
-  .gm-card dd {
-    margin: 2px 0 0;
-    font-weight: 600;
-    min-height: 1.3em;
+  .cv-conv .cv-k {
+    margin: 0 0 6px;
   }
-  .gm-card dd.hot {
-    color: var(--estado-error);
+  .cv-conv .cv-k ~ .cv-k {
+    margin-top: 14px;
   }
-  .gm-sync {
-    margin: 10px 0 0;
-    font-size: 0.7rem;
-    color: var(--estado-ok);
-    font-weight: 600;
+  .cv-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
-  /* Aparece a partir de su paso; se resalta en su paso */
-  .gc-mock [data-from] {
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
-  }
-  .gc-mock [data-from].on {
-    opacity: 1;
-    transform: none;
-  }
-  .gc-mock .hl {
-    outline: 2px solid var(--noche);
-    outline-offset: 2px;
-    border-radius: 12px;
-  }
-  .gm-badge.hl {
-    outline-color: var(--blanco);
-    color: var(--blanco);
+  .cv-chips li {
+    padding: 6px 11px;
     border-radius: 999px;
+    background: var(--blanco);
+    border: 1px solid var(--vidrio);
+    font-weight: 600;
+    color: var(--noche);
   }
-  .gm-list.hl,
-  .gm-card.hl {
-    outline-offset: -4px;
+  .cv-chips-dark li {
+    background: var(--noche);
+    border-color: var(--noche);
+    color: var(--blanco);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .gc-mock [data-from] {
-      transition: none;
-    }
+  .cv-conv .cv-alert {
+    margin-top: 16px;
+  }
+  .cv-alert {
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--blanco);
+    border: 1px solid var(--estado-alerta);
+    color: var(--estado-alerta);
+    font-weight: 600;
+  }
+  .cv-alert :global(svg),
+  .cv-ask :global(svg) {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .cv-lead {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--blanco);
+    border: 1px solid var(--vidrio);
+  }
+  .cv-lead b,
+  .cv-lead small {
+    display: block;
+  }
+  .cv-lead small {
+    color: var(--pizarra);
+  }
+  .cv-av {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--vidrio);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .cv-score {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--blanco);
+    background: var(--estado-error);
+  }
+  .cv-flow {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0 0 0 14px;
+    border-left: 2px solid var(--vidrio);
+    display: grid;
+    gap: 10px;
+  }
+  .cv-flow li {
+    position: relative;
+    color: var(--pizarra);
+  }
+  .cv-flow li::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--noche);
+  }
+  .cv-flow b {
+    display: block;
+    color: var(--noche);
+  }
+  .cv-dash-t {
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  .cv-funnel {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .cv-funnel li {
+    width: var(--w);
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--noche);
+    color: var(--blanco);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cv-funnel li:nth-child(2) { opacity: 0.85; }
+  .cv-funnel li:nth-child(3) { opacity: 0.7; }
+  .cv-funnel li:nth-child(4) { opacity: 0.55; color: var(--blanco); }
+  .cv-ask {
+    margin: 14px 0 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--blanco);
+    border: 1px solid var(--vidrio);
+    color: var(--noche);
   }
 
   .hero-grid {
@@ -1232,9 +1615,6 @@ const schemas = [breadcrumbListSchema(crumbs)];
     .gc-step {
       padding: clamp(6px, 1.2vh, 10px) 14px;
     }
-    .gc-tags {
-      margin-top: clamp(10px, 2vh, 18px);
-    }
     .gc-bridge {
       margin-top: clamp(10px, 2vh, 20px);
     }
@@ -1260,6 +1640,21 @@ const schemas = [breadcrumbListSchema(crumbs)];
     }
     .bots-alt {
       margin-top: clamp(24px, 6vh, 56px);
+    }
+    .gmore-head,
+    .capas-head {
+      margin-bottom: clamp(14px, 3vh, 28px);
+    }
+    .gmore-tile {
+      padding: clamp(12px, 2vh, 18px);
+    }
+    .gmore-ico {
+      width: clamp(28px, 4.4vh, 36px);
+      height: clamp(28px, 4.4vh, 36px);
+      margin-bottom: clamp(6px, 1.4vh, 12px);
+    }
+    .capa-points {
+      gap: clamp(6px, 1.2vh, 10px);
     }
   }
 </style>
