@@ -54,11 +54,11 @@ const DEALERS = [
 /* Slide de GoChat: mismo contenido que la presentación de GoChat de Hyppo (nov-2026) y /producto/, sin números
    (el sitio solo muestra métricas del caso Garden). La bandeja es una maqueta ilustrativa. */
 const GOCHAT_STEPS = [
-  { t: 'Canales oficiales', d: 'WhatsApp entra por la API oficial de WhatsApp Business, con el número de tu concesionaria: sin celulares prendidos ni aplicaciones no oficiales. Instagram, Messenger y el chat del sitio, también.' },
+  { t: 'Canales oficiales', d: 'WhatsApp entra por la API oficial de WhatsApp Business, con el número de tu concesionaria. Instagram, Messenger y el chat del sitio, también. Si el lead viene de un anuncio de Meta que abre WhatsApp, llega con el anuncio que lo trajo.' },
   { t: 'GoChat en el medio', d: 'La plataforma propia de Hyppo recibe todo en una sola bandeja y corre los flujos de cada marca.' },
   { t: 'IA con tu información', d: 'El agente responde con tu catálogo, tus precios y tus planes, a cualquier hora. Elegís el proveedor de IA.' },
   { t: 'Vendedor en el momento justo', d: 'Cuando el lead está listo, se asigna al vendedor con el resumen. Lo atiende desde la compu o el celular.' },
-  { t: 'Conectado a tus sistemas', d: 'Cada dato viaja a tu CRM, a Customer.io y al ERP por API y webhooks, para seguir y medir cada lead.' },
+  { t: 'Conectado a tus sistemas', d: 'Cada dato viaja a tu CRM, a Customer.io y al ERP por API y webhooks. Y el test drive vuelve a Meta, para que la pauta busque gente que agenda y no solo clics.' },
 ]
 
 /* Lo que trae GoChat: presentación de GoChat (nov-2026) y la doc publicada en gochat.ar/docs (canales, bandeja,
@@ -163,6 +163,7 @@ const schemas = [breadcrumbListSchema(crumbs)];
       <div class="gc-mock gd" id="gc-mock" data-step="1" role="tabpanel" aria-label="Diagrama de cómo se conecta GoChat">
         <div class="gd-col gd-in" data-hl="1">
           <p class="gd-label">Canales</p>
+          <span class="gd-node gd-ad">Anuncio de Meta <small>abre WhatsApp</small></span>
           <span class="gd-node gd-wa">WhatsApp <small>API oficial</small></span>
           <span class="gd-node">Instagram</span>
           <span class="gd-node">Messenger</span>
@@ -181,6 +182,7 @@ const schemas = [breadcrumbListSchema(crumbs)];
           <span class="gd-node" data-hl="5">CRM</span>
           <span class="gd-node" data-hl="5">Customer.io</span>
           <span class="gd-node" data-hl="5">ERP <small>API y webhooks</small></span>
+          <span class="gd-node gd-ad" data-hl="5">Meta <small>recibe el test drive</small></span>
         </div>
       </div>
     </div>
@@ -832,6 +834,13 @@ const schemas = [breadcrumbListSchema(crumbs)];
   }
   .gd-core {
     padding: 14px;
+  }
+  .gd-ad {
+    border-style: dashed;
+    border-color: var(--acero);
+  }
+  .gd-in.hl .gd-ad {
+    border-color: var(--noche);
   }
   .gd-hub .gd-label {
     font-weight: 700;
