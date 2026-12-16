@@ -118,26 +118,23 @@ const schemas = [breadcrumbListSchema(crumbs)];
       <div>
       <Breadcrumbs items={crumbs} />
       <p class="kicker">Antes de la demo</p>
-      <h1>Lo que vas a probar ya atiende a diez marcas de autos</h1>
+      <h1>Cómo está armado el agente que vas a probar</h1>
       <p class="lead">
-        En la demo vas a ser Lucía, una persona que consulta por un 0 km un sábado a la noche. El agente que le contesta
-        es el mismo sistema que hoy atiende los leads de WhatsApp de Grupo Garden, el mayor retailer de vehículos de
-        Paraguay. Antes de probarlo, esto es lo que ya hizo ahí.
+        ConcesionarIA es un agente de IA que atiende los leads de tu concesionaria por WhatsApp. Corre sobre GoChat, la
+        plataforma conversacional de Hyppo, y cada conversación queda conectada con tu CRM y tus datos. Primero, cómo
+        funciona por dentro. Después, lo que ya logró en una operación real.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href={DEMO_URL} data-cta="prologo-hero">Ir a la demo <Icon name="arrow" /></a>
         <a class="btn btn-ghost" href="#gochat" data-cta="prologo-hero-gochat">Ver cómo funciona</a>
       </div>
       </div>
-      <aside class="garden-card" aria-label="Grupo Garden">
-        <img src="/media/brands/grupo-garden.png" alt="Grupo Garden" width="332" height="240" />
-        <dl>
-          <div><dt>En producción</dt><dd>desde noviembre de 2025</dd></div>
-          <div><dt>Marcas</dt><dd>10, en 7 meses</dd></div>
-          <div><dt>Ventas 0 km</dt><dd>+{GARDEN_SALES_GROWTH}% contra 2025</dd></div>
-          <div><dt>Canal</dt><dd>WhatsApp · Paraguay</dd></div>
-        </dl>
-      </aside>
+      <ol class="stack" aria-label="Cómo está armado ConcesionarIA">
+        <li><span class="stack-n">03</span><b>Gestión</b><small>Dashboards del lead a la factura</small></li>
+        <li><span class="stack-n">02</span><b>Datos y automatización</b><small>Customer.io, CRM y ERP</small></li>
+        <li><span class="stack-n">01</span><b>Conversación</b><small>Agente de IA sobre GoChat</small></li>
+        <li class="stack-base"><b>WhatsApp Business</b><small>API oficial de Meta</small></li>
+      </ol>
     </div>
   </section>
 
@@ -159,7 +156,7 @@ const schemas = [breadcrumbListSchema(crumbs)];
           ))}
         </ol>
         <p class="gc-bridge">
-          <a href="#ventas" data-cta="prologo-gochat-garden">No es una maqueta: es lo que usa Grupo Garden en sus diez marcas <Icon name="arrow" /></a>
+          <a href="#garden" data-cta="prologo-gochat-garden">No es una maqueta: es lo que usa Grupo Garden en sus diez marcas <Icon name="arrow" /></a>
         </p>
       </div>
 
@@ -285,6 +282,29 @@ const schemas = [breadcrumbListSchema(crumbs)];
         </div>
       ))}
       </div>
+    </div>
+  </section>
+
+  <section class="sec slide garden-intro" id="garden" data-slide="Grupo Garden" aria-labelledby="garden-h">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">En una operación real</p>
+        <h2 id="garden-h" class="garden-h">Probado en Grupo Garden</h2>
+        <p class="lead">
+          El mayor retailer de vehículos de Paraguay atiende con este sistema los leads de WhatsApp de sus diez marcas.
+          En la demo vas a ser Lucía, una persona que consulta por un 0 km un sábado a la noche: el agente que le
+          contesta es el mismo. Esto es lo que pasó en Garden.
+        </p>
+      </div>
+      <aside class="garden-card" aria-label="Grupo Garden">
+        <img src="/media/brands/grupo-garden.png" alt="Grupo Garden" width="332" height="240" />
+        <dl>
+          <div><dt>En producción</dt><dd>desde noviembre de 2025</dd></div>
+          <div><dt>Marcas</dt><dd>10, en 7 meses</dd></div>
+          <div><dt>Ventas 0 km</dt><dd>+{GARDEN_SALES_GROWTH}% contra 2025</dd></div>
+          <div><dt>Canal</dt><dd>WhatsApp · Paraguay</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
@@ -1305,6 +1325,55 @@ const schemas = [breadcrumbListSchema(crumbs)];
     margin: 0;
     font-weight: 600;
     color: var(--noche);
+  }
+  .stack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    max-width: 380px;
+  }
+  .stack li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 10px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--vidrio);
+    background: var(--blanco);
+  }
+  .stack li:nth-child(1) { margin: 0 24px; }
+  .stack li:nth-child(2) { margin: 0 12px; }
+  .stack b,
+  .stack small {
+    grid-column: 2;
+  }
+  .stack small {
+    color: var(--pizarra);
+  }
+  .stack-n {
+    grid-row: span 2;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--acero);
+    padding-top: 2px;
+  }
+  .stack li.stack-base {
+    background: var(--noche);
+    border-color: var(--noche);
+    color: var(--blanco);
+  }
+  .stack-base small {
+    color: var(--capa-2-noche);
+  }
+  .garden-intro {
+    background: var(--blanco);
+    border-top: 1px solid var(--vidrio);
+  }
+  .garden-h {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    margin: 0 0 16px;
   }
   .page-hero .btn-row {
     margin-top: 28px;
