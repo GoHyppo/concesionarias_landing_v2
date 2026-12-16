@@ -51,6 +51,17 @@ const DEALERS = [
   },
 ];
 
+/* Slide de GoChat: mismo contenido que la presentación de GoChat de Hyppo (nov-2026) y /producto/, sin números
+   (el sitio solo muestra métricas del caso Garden). La bandeja es una maqueta ilustrativa. */
+const GOCHAT_STEPS = [
+  { t: 'WhatsApp oficial', d: 'Funciona sobre la API oficial de WhatsApp Business, con el número de tu concesionaria. Sin celulares prendidos ni aplicaciones no oficiales.' },
+  { t: 'Una sola bandeja', d: 'WhatsApp, Instagram, Messenger y el chat de tu sitio llegan al mismo lugar, con app para la compu y el celular.' },
+  { t: 'IA con tu información', d: 'El agente entiende qué busca el cliente y le contesta con tu catálogo, tus precios y tus planes, en segundos y a cualquier hora.' },
+  { t: 'Bot y vendedor en el mismo chat', d: 'Cuando el lead está listo, pasa al vendedor con el resumen de la charla. El cliente nunca cambia de chat ni repite nada.' },
+  { t: 'Cada mensaje queda como dato', d: 'Modelo, forma de pago y temperatura quedan en la ficha del lead y viajan a tu CRM y a Customer.io para el seguimiento.' },
+];
+const GOCHAT_TAGS = ['API oficial de WhatsApp Business', 'Plataforma propia de Hyppo', 'API y webhooks', 'Elegís el modelo de IA'];
+
 const schemas = [breadcrumbListSchema(crumbs)];
 ---
 
@@ -68,7 +79,7 @@ const schemas = [breadcrumbListSchema(crumbs)];
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href={DEMO_URL} data-cta="prologo-hero">Ir a la demo <Icon name="arrow" /></a>
-        <a class="btn btn-ghost" href="#ventas" data-cta="prologo-hero-resultados">Ver los resultados</a>
+        <a class="btn btn-ghost" href="#gochat" data-cta="prologo-hero-gochat">Ver cómo funciona</a>
       </div>
       </div>
       <aside class="garden-card" aria-label="Grupo Garden">
@@ -80,6 +91,68 @@ const schemas = [breadcrumbListSchema(crumbs)];
           <div><dt>Canal</dt><dd>WhatsApp · Paraguay</dd></div>
         </dl>
       </aside>
+    </div>
+  </section>
+
+  <section class="sec slide gochat" id="gochat" data-slide="La tecnología" aria-labelledby="gochat-h">
+    <div class="wrap gc-grid">
+      <div class="gc-copy">
+        <p class="kicker">Por dentro · la plataforma conversacional de Hyppo</p>
+        <h2 id="gochat-h" class="gc-title">Todo corre sobre GoChat</h2>
+        <ol class="gc-steps" role="tablist" aria-label="Qué resuelve GoChat">
+          {GOCHAT_STEPS.map((s, i) => (
+            <li>
+              <button class="gc-step" type="button" role="tab" data-step={i + 1} aria-selected={i === 0 ? 'true' : 'false'} aria-controls="gc-mock">
+                <span class="gc-n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="gc-t">{s.t}</span>
+                <span class="gc-d">{s.d}</span>
+                <span class="gc-bar" aria-hidden="true"></span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <ul class="gc-tags">
+          {GOCHAT_TAGS.map((t) => <li>{t}</li>)}
+        </ul>
+        <p class="gc-bridge">
+          <a href="#ventas" data-cta="prologo-gochat-garden">No es una maqueta: es lo que usa Grupo Garden en sus diez marcas <Icon name="arrow" /></a>
+        </p>
+      </div>
+
+      <div class="gc-mock" id="gc-mock" data-step="1" role="tabpanel" aria-label="Maqueta de la bandeja de GoChat">
+        <div class="gm-top">
+          <span class="gm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="gm-app">GoChat · Bandeja</span>
+          <span class="gm-badge" data-hl="1">WhatsApp Business · API oficial</span>
+        </div>
+        <div class="gm-body">
+          <ul class="gm-list" data-hl="2" aria-hidden="true">
+            <li class="gm-conv active"><span class="gm-av">LG</span><span><b>Lucía G.</b><small>Busco una SUV 0 km…</small></span><em class="ch ch-wa">WA</em></li>
+            <li class="gm-conv" data-from="2"><span class="gm-av">DR</span><span><b>Diego R.</b><small>¿Toman usados?</small></span><em class="ch ch-ig">IG</em></li>
+            <li class="gm-conv" data-from="2"><span class="gm-av">MP</span><span><b>Martín P.</b><small>Precio de la versión full</small></span><em class="ch ch-ms">MSG</em></li>
+            <li class="gm-conv" data-from="2"><span class="gm-av">CM</span><span><b>Carla M.</b><small>Quiero un test drive</small></span><em class="ch ch-web">WEB</em></li>
+          </ul>
+          <div class="gm-chat" aria-hidden="true">
+            <p class="gm-sys">Nueva conversación por WhatsApp · sábado 22:41</p>
+            <p class="msg in">Hola! Busco una SUV 0 km, ¿tienen financiación?</p>
+            <div class="msg out" data-from="3" data-hl="3">
+              ¡Hola Lucía! Sí, tenemos planes en cuotas fijas. Te paso las opciones. ¿Para cuándo pensás comprar?
+              <span class="gm-file">Planes de financiación · PDF</span>
+              <small>Agente IA · respondió en segundos</small>
+            </div>
+            <p class="msg in" data-from="4">Este mes, si me cierra la cuota.</p>
+            <p class="gm-sys gm-handoff" data-from="4" data-hl="4">Pasó a Martín · Ventas · con el resumen</p>
+            <p class="gm-note" data-from="4" data-hl="4"><b>Nota interna:</b> busca SUV, quiere financiar, compra este mes.</p>
+          </div>
+          <dl class="gm-card" data-hl="5" aria-hidden="true">
+            <div><dt>Modelo</dt><dd data-from="3">SUV 0 km</dd></div>
+            <div><dt>Pago</dt><dd data-from="3">Financiado</dd></div>
+            <div><dt>Compra</dt><dd data-from="4">Este mes</dd></div>
+            <div><dt>Temperatura</dt><dd data-from="5" class="hot">Hot</dd></div>
+            <p class="gm-sync" data-from="5">Enviado al CRM y a Customer.io</p>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -251,29 +324,50 @@ const schemas = [breadcrumbListSchema(crumbs)];
     if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
     if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
   });
+
+  /* GoChat: cada paso muestra una parte de la bandeja. Avanza solo mientras la slide está a la vista,
+     hasta que la persona toca un paso; con movimiento reducido no avanza solo. */
+  const gcSection = document.getElementById('gochat');
+  const mock = document.getElementById('gc-mock');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.gc-step'));
+  if (gcSection && mock && tabs.length) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let step = 1;
+    let timer: number | undefined;
+    let manual = false;
+    const show = (n: number) => {
+      step = n;
+      mock.dataset.step = String(n);
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(Number(t.dataset.step) === n)));
+      mock.querySelectorAll<HTMLElement>('[data-from]').forEach((el) => el.classList.toggle('on', Number(el.dataset.from) <= n));
+      mock.querySelectorAll<HTMLElement>('[data-hl]').forEach((el) => el.classList.toggle('hl', Number(el.dataset.hl) === n));
+    };
+    const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; gcSection.classList.remove('playing'); };
+    const play = () => {
+      if (reduce || manual || timer) return;
+      gcSection.classList.add('playing');
+      timer = window.setInterval(() => show(step >= tabs.length ? 1 : step + 1), 4200);
+    };
+    tabs.forEach((t) =>
+      t.addEventListener('click', () => {
+        manual = true;
+        stop();
+        show(Number(t.dataset.step));
+        /* En pantallas angostas la maqueta queda arriba de los pasos: se la trae a la vista */
+        if (window.innerWidth < 1000) mock.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+      })
+    );
+    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : stop())), { threshold: 0.5 }).observe(gcSection);
+    show(1);
+  }
 </script>
 
 <style>
-  :global(html) {
-    scroll-snap-type: y proximity;
-    scroll-padding-top: 0;
-  }
-  .slide {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    scroll-snap-align: start;
-  }
+  /* Formato presentación solo en pantallas de escritorio: cada slide ocupa exactamente la ventana y los
+     tamaños se atan al alto (vh) para que el contenido entre entero desde 1280×720. En celular la página
+     corre normal, sin encastre, porque el contenido no entra en un alto de pantalla. */
   .slide:not(.page-hero) {
-    padding-top: calc(var(--nav-h) + 32px);
-    padding-bottom: 72px;
-  }
-  @media (min-width: 900px) {
-    .dealer .dealer-photo {
-      aspect-ratio: 16 / 7;
-    }
+    scroll-margin-top: 0;
   }
   .slide > .wrap {
     width: 100%;
@@ -371,6 +465,413 @@ const schemas = [breadcrumbListSchema(crumbs)];
   .bots-alt .muted {
     color: var(--capa-2-noche);
     margin: 0 0 12px;
+  }
+
+  /* ---- GoChat ---- */
+  .gochat {
+    background: var(--escarcha);
+    border-top: 1px solid var(--vidrio);
+  }
+  .gc-grid {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 1000px) {
+    .gc-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+    }
+  }
+  /* En pantallas angostas la maqueta va entre el título y los pasos, para ver el cambio al tocar uno */
+  @media (max-width: 999px) {
+    .gc-copy {
+      display: contents;
+    }
+    .gc-grid {
+      gap: 16px;
+    }
+    .gc-grid > .gc-copy > .kicker { order: 1; }
+    .gc-title { order: 2; }
+    .gc-mock { order: 3; }
+    .gc-steps { order: 4; }
+    .gc-tags { order: 5; }
+    .gc-bridge { order: 6; }
+  }
+  @media (max-width: 699px) {
+    .gm-dots,
+    .gm-app,
+    .gm-av,
+    .gm-conv small {
+      display: none;
+    }
+    .gm-badge {
+      margin-left: 0;
+    }
+    .gm-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px;
+    }
+    .gm-conv {
+      grid-template-columns: auto auto;
+      padding: 4px 8px;
+    }
+    .gm-chat {
+      min-height: 0;
+    }
+    .gm-badge {
+      font-size: 0.58rem;
+      white-space: nowrap;
+    }
+  }
+  .gc-title {
+    max-width: 18ch;
+    margin: 0 0 20px;
+  }
+  .gc-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .gc-step {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 10px;
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--noche);
+    font: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .gc-step:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .gc-step[aria-selected='true'] {
+    background: var(--blanco);
+    border-color: var(--vidrio);
+    box-shadow: var(--shadow);
+  }
+  .gc-n {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--acero);
+    padding-top: 3px;
+  }
+  .gc-step[aria-selected='true'] .gc-n {
+    color: var(--noche);
+  }
+  .gc-t {
+    font-weight: 600;
+  }
+  .gc-d {
+    grid-column: 2;
+    display: none;
+    margin-top: 4px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: var(--pizarra);
+  }
+  .gc-step[aria-selected='true'] .gc-d {
+    display: block;
+  }
+  .gc-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background: var(--noche);
+  }
+  .playing .gc-step[aria-selected='true'] .gc-bar {
+    animation: gc-fill 4.2s linear forwards;
+  }
+  @keyframes gc-fill {
+    to {
+      width: 100%;
+    }
+  }
+  .gc-tags {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .gc-tags li {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--pizarra);
+    border: 1px solid var(--vidrio);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .gc-bridge {
+    margin-top: 20px;
+    font-weight: 600;
+  }
+  .gc-bridge a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--noche);
+  }
+  /* Maqueta de la bandeja */
+  .gc-mock {
+    border-radius: 18px;
+    background: var(--blanco);
+    border: 1px solid var(--vidrio);
+    box-shadow: 0 30px 60px -30px rgba(11, 31, 58, 0.35);
+    overflow: hidden;
+    font-size: 0.82rem;
+  }
+  .gm-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--noche);
+    color: var(--blanco);
+  }
+  .gm-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+  .gm-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--capa-3-noche);
+  }
+  .gm-app {
+    font-weight: 600;
+  }
+  .gm-badge {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-dark);
+    color: var(--capa-2-noche);
+  }
+  .gm-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  @media (min-width: 700px) {
+    .gm-body {
+      grid-template-columns: 190px minmax(0, 1fr) 150px;
+    }
+  }
+  .gm-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    border-bottom: 1px solid var(--escarcha);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+  @media (min-width: 700px) {
+    .gm-list {
+      display: block;
+      border-bottom: 0;
+      border-right: 1px solid var(--escarcha);
+    }
+  }
+  .gm-conv {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    border-radius: 10px;
+  }
+  .gm-conv.active {
+    background: var(--escarcha);
+  }
+  .gm-conv b {
+    display: block;
+    font-size: 0.8rem;
+  }
+  .gm-conv small {
+    display: block;
+    color: var(--pizarra);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 92px;
+  }
+  .gm-av {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--vidrio);
+    color: var(--noche);
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+  .ch {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--escarcha);
+    color: var(--pizarra);
+  }
+  .gm-chat {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: linear-gradient(var(--escarcha), var(--escarcha)) padding-box;
+    min-height: clamp(220px, 40vh, 330px);
+  }
+  .gm-sys {
+    align-self: center;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--acero);
+  }
+  .msg {
+    margin: 0;
+    max-width: 82%;
+    padding: 8px 11px;
+    border-radius: 12px;
+    line-height: 1.4;
+  }
+  .msg.in {
+    align-self: flex-start;
+    background: var(--blanco);
+    border: 1px solid var(--vidrio);
+  }
+  .msg.out {
+    align-self: flex-end;
+    background: var(--noche);
+    color: var(--blanco);
+  }
+  .msg.out small {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.66rem;
+    color: var(--capa-2-noche);
+  }
+  .gm-file {
+    display: block;
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+  }
+  .gm-handoff {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--blanco);
+    border: 1px solid var(--vidrio);
+    color: var(--noche);
+  }
+  .gm-note {
+    margin: 0;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px dashed var(--acero);
+    color: var(--pizarra);
+    background: var(--blanco);
+  }
+  .gm-card {
+    margin: 0;
+    padding: 12px;
+    border-top: 1px solid var(--escarcha);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .gm-card .gm-sync {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 700px) {
+    .gm-card {
+      display: block;
+      border-top: 0;
+      border-left: 1px solid var(--escarcha);
+    }
+  }
+  .gm-card div {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--escarcha);
+  }
+  .gm-card dt {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--acero);
+  }
+  .gm-card dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    min-height: 1.3em;
+  }
+  .gm-card dd.hot {
+    color: var(--estado-error);
+  }
+  .gm-sync {
+    margin: 10px 0 0;
+    font-size: 0.7rem;
+    color: var(--estado-ok);
+    font-weight: 600;
+  }
+  /* Aparece a partir de su paso; se resalta en su paso */
+  .gc-mock [data-from] {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .gc-mock [data-from].on {
+    opacity: 1;
+    transform: none;
+  }
+  .gc-mock .hl {
+    outline: 2px solid var(--noche);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  .gm-badge.hl {
+    outline-color: var(--blanco);
+    color: var(--blanco);
+    border-radius: 999px;
+  }
+  .gm-list.hl,
+  .gm-card.hl {
+    outline-offset: -4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gc-mock [data-from] {
+      transition: none;
+    }
   }
 
   .hero-grid {
@@ -664,5 +1165,101 @@ const schemas = [breadcrumbListSchema(crumbs)];
     display: inline-flex;
     align-items: center;
     gap: 6px;
+  }
+  @media (min-width: 900px) and (min-height: 640px) {
+    :global(html) {
+      scroll-snap-type: y mandatory;
+      scroll-padding-top: 0;
+    }
+    .slide {
+      height: 100vh;
+      height: 100svh;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+    }
+    .slide:not(.page-hero) {
+      padding-top: calc(var(--nav-h) + 2vh);
+      padding-bottom: 7vh;
+    }
+    .slide h2 {
+      font-size: clamp(1.6rem, min(3.6vw, 5vh), 2.75rem);
+    }
+    .slide .sec-head {
+      margin-bottom: clamp(16px, 3.5vh, 40px);
+    }
+    .slide .lead {
+      font-size: clamp(0.98rem, 2.2vh, 1.15rem);
+    }
+    .slide :global(.proof-head) {
+      margin-bottom: clamp(14px, 3vh, 32px);
+    }
+    .slide :global(.proof-item) {
+      padding: clamp(12px, 2.4vh, 24px) 20px;
+      gap: 4px;
+    }
+    .slide :global(.proof-item .num) {
+      font-size: clamp(1.8rem, 5vh, 2.75rem);
+    }
+    .slide :global(.proof-text) {
+      font-size: clamp(0.85rem, 1.9vh, 0.95rem);
+    }
+    .slide :global(.proof-link) {
+      margin-top: clamp(10px, 2.4vh, 24px);
+    }
+    .ventas-title {
+      font-size: clamp(1.7rem, min(4.2vw, 5.6vh), 3rem);
+      margin-bottom: clamp(16px, 4vh, 40px);
+    }
+    .ventas-big {
+      font-size: clamp(3.6rem, min(13vw, 14vh), 9.5rem);
+    }
+    .stairs {
+      height: clamp(140px, 26vh, 260px);
+    }
+    .ventas-chart {
+      padding: clamp(16px, 2.6vh, 24px) 24px;
+    }
+    .gc-title {
+      font-size: clamp(1.5rem, min(3.2vw, 4.6vh), 2.6rem);
+      max-width: 22ch;
+      margin-bottom: clamp(10px, 2vh, 20px);
+    }
+    .gc-step {
+      padding: clamp(6px, 1.2vh, 10px) 14px;
+    }
+    .gc-tags {
+      margin-top: clamp(10px, 2vh, 18px);
+    }
+    .gc-bridge {
+      margin-top: clamp(10px, 2vh, 20px);
+    }
+    .ventas-note {
+      margin-top: clamp(10px, 2.4vh, 24px);
+    }
+    .timeline li {
+      padding: clamp(4px, 1vh, 10px) 0 clamp(4px, 1vh, 10px) 20px;
+    }
+    .timeline li::before {
+      top: calc(clamp(4px, 1vh, 10px) + 7px);
+    }
+    .dealer .dealer-photo {
+      aspect-ratio: auto;
+      height: clamp(110px, 24vh, 260px);
+    }
+    .dealer-body {
+      padding: clamp(14px, 2.6vh, 24px) 24px;
+    }
+    .dealer-logo {
+      height: clamp(28px, 4.4vh, 40px);
+      margin-bottom: clamp(10px, 2vh, 22px);
+    }
+    .bots-alt {
+      margin-top: clamp(24px, 6vh, 56px);
+    }
   }
 </style>
