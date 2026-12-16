@@ -539,6 +539,27 @@ const schemas = [breadcrumbListSchema(crumbs)];
     );
     new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : stop())), { threshold: 0.5 }).observe(gcSection);
     show(1);
+    /* La lista de pasos reserva el alto de su paso más largo, así el bloque no salta al cambiar de paso */
+    const list = gcSection.querySelector<HTMLElement>('.gc-steps');
+    const lockHeight = () => {
+      if (!list) return;
+      list.style.minHeight = '';
+      const keep = step;
+      let max = 0;
+      tabs.forEach((t) => {
+        tabs.forEach((o) => o.setAttribute('aria-selected', String(o === t)));
+        max = Math.max(max, list.offsetHeight);
+      });
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(Number(t.dataset.step) === keep)));
+      list.style.minHeight = `${max}px`;
+    };
+    lockHeight();
+    document.fonts?.ready.then(lockHeight);
+    let rt: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(rt);
+      rt = window.setTimeout(lockHeight, 150);
+    });
   }
 </script>
 
@@ -686,6 +707,7 @@ const schemas = [breadcrumbListSchema(crumbs)];
     margin: 0;
     padding: 0;
     display: grid;
+    align-content: start;
     gap: 6px;
   }
   .gc-step {
