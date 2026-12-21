@@ -32,7 +32,7 @@ e. **Indexación real** con la URL Inspection API (`POST https://searchconsole.g
 
 ## 3) ACT (clase pre-aprobada)
 
-Optimización de CTR solo en **posts del blog** (nunca home, páginas comerciales ni legales) con 50 impresiones o más y CTR menor a 1% en 28 días: podés reescribir `seoTitle` y/o `description` (120-160), máximo 3 posts por corrida, con Actual → Optimizado + el dato de GSC en el digest. Nunca el `title` (H1), el cuerpo, `publishedAt`, `updatedAt` ni el slug (un retitulado no es un cambio de contenido: `docs/FECHAS_HONESTAS.md`). Commit separado `concesionaria-seo-ops: ctr <slug>`, con verify verde.
+Optimización de CTR solo en **posts del blog** (nunca home, páginas comerciales ni legales) con 50 impresiones o más y CTR menor a 1% en 28 días: podés reescribir `seoTitle` y/o `description` (120-160), máximo 3 posts por corrida. Solo si la consulta dominante es de un comprador posible (no de un consumidor final ni de 8+ palabras de agentes), rankea en posición 1-10 y no es puramente definicional: el diagnóstico de diciembre de 2026 en hyppo.io mostró que retitular fuera de eso baja el CTR. Siempre con Actual → Optimizado + el dato de GSC en el digest. Nunca el `title` (H1), el cuerpo, `publishedAt`, `updatedAt` ni el slug (un retitulado no es un cambio de contenido: `docs/FECHAS_HONESTAS.md`). Commit separado `concesionaria-seo-ops: ctr <slug>`, con verify verde.
 
 ## 4) DECIDE (propuestas, no ejecutar)
 

@@ -50,6 +50,7 @@ Post (slug, query y su origen GSC/digest/mapa, palabras), resultado del chequeo 
 - Nunca pushear con verify en rojo; nunca aflojar ni borrar un chequeo de `scripts/check-site-seo.mjs` (en particular claims y feed) para que la corrida pase.
 - Un solo post por corrida; si no hay una query nueva que valga la pena, no se publica relleno: se reporta.
 - No tocar `src/pages/`, `src/lib/`, `src/components/`, `astro.config.mjs` ni `.github/`. Solo `src/content/blog/`, `src/assets/blog/` y `docs/`.
+- **Filtro de calidad (desde 2026-12-21)**: el tema lo busca alguien que podría comprar el producto (no un consumidor final ni una consulta de 8+ palabras de un agente de IA) y el post aporta valor propio (método, paso a paso probado, detalle del producto o dato real), no reescribe una noticia. Si ya existe un post para esa intención, se mejora ese en vez de escribir otro. Si ningún tema pasa, no se publica.
 - Fechas honestas (`docs/FECHAS_HONESTAS.md`): `publishedAt` = hoy; nunca tocar el `publishedAt` de posts existentes; `updatedAt` solo con un cambio perceptible para el lector.
 - Sin em-dash en nada, tampoco en commits ni en el reporte. Jamás credenciales en commits ni en el output.
 - Nada de lo de hyppo_landing se toca desde esta Parte B.
