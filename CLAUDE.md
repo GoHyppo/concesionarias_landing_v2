@@ -55,7 +55,7 @@ Rutas: `/`, `/producto/`, `/para-concesionarias/`, `/integraciones/`, `/casos/gr
 - **Sin páginas por país** hasta que GSC muestre demanda (anti-doorway).
 - **Precios**: solo los de `src/lib/pricing.ts` (la tabla de content.py) y **solo en `/precios/`**. El resto del sitio, los posts, el feed y `llms.txt` linkean a esa página sin repetir montos ni el early adopter; el gate lee los montos de `pricing.ts` y falla si aparecen en otra página. Ningún precio, descuento o modelo de cobro fuera de esa tabla.
 - Marca GoChat: se nombra GoChat como plataforma de Hyppo; su proveedor upstream no se nombra nunca, en ningún archivo ni commit.
-- Fechas honestas: `publishedAt` es la fecha real de publicación y no se toca después.
+- Fechas honestas: `publishedAt` es la fecha real de publicación y no se toca después; `updatedAt` solo con un cambio perceptible para el lector, nunca para simular novedad (regla completa: `docs/FECHAS_HONESTAS.md`).
 - Nunca credenciales en el repo (es un repo que puede ser público).
 
 ## Diseño

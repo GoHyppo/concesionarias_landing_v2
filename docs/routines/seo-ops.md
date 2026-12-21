@@ -18,6 +18,7 @@ c. **Canario Safe Browsing**: `curl -s 'https://transparencyreport.google.com/tr
 d. **Feed**: `curl -sI https://concesionaria.ai/blog/rss.xml` en 200 con content-type XML (GitHub Pages puede servir `application/xml` o `application/rss+xml`; los dos sirven), y el XML parsea sin `<author>` y sin `<lastBuildDate>` dentro de items. Si falla, es crítico.
 e. **Salud del deploy**: confirmá que el último commit de `main` está en producción. Con `gh run list --repo GoHyppo/concesionarias_landing_v2 --branch main --limit 3` si hay `gh`, o con la API pública de GitHub (`/repos/GoHyppo/concesionarias_landing_v2/actions/runs?branch=main&per_page=3`). Un run fallido (verify en rojo o deploy caído) es crítico. Contraste extra: el post más nuevo de `src/content/blog/` tiene que responder 200 en vivo.
 f. **Acceso de asistentes de IA** (desde 2026-11-11): `npm run check:ai` (`scripts/check-ai-access.mjs --live`) valida el robots.txt vivo y la clave de IndexNow, y pide el home, `/robots.txt` y `/llms.txt` con el user-agent real de OAI-SearchBot, ChatGPT-User, GPTBot, Perplexity, Claude y Bingbot: todos tienen que dar 200. Si falla es crítico: ChatGPT, Perplexity y Claude dejan de poder leer y citar el sitio. El arreglo va en robots.txt, en el deploy o en el servidor (si es del servidor o de un firewall, proponelo para Nico); nunca se arregla sacando un bot del script.
+g. **Fechas honestas**: `npm run check:dates:audit` (no falla). Cada candidato va al digest como "candidato a restaurar" para Nico; no se corrige en la corrida. Regla: `docs/FECHAS_HONESTAS.md`.
 
 ## 2) MEASURE (GSC `sc-domain:concesionaria.ai`, scope webmasters)
 
@@ -31,7 +32,7 @@ e. **Indexación real** con la URL Inspection API (`POST https://searchconsole.g
 
 ## 3) ACT (clase pre-aprobada)
 
-Optimización de CTR solo en **posts del blog** (nunca home, páginas comerciales ni legales) con 50 impresiones o más y CTR menor a 1% en 28 días: podés reescribir `seoTitle` y/o `description` (120-160), máximo 3 posts por corrida, con Actual → Optimizado + el dato de GSC en el digest. Nunca el `title` (H1), el cuerpo, `publishedAt` ni el slug. Commit separado `concesionaria-seo-ops: ctr <slug>`, con verify verde.
+Optimización de CTR solo en **posts del blog** (nunca home, páginas comerciales ni legales) con 50 impresiones o más y CTR menor a 1% en 28 días: podés reescribir `seoTitle` y/o `description` (120-160), máximo 3 posts por corrida, con Actual → Optimizado + el dato de GSC en el digest. Nunca el `title` (H1), el cuerpo, `publishedAt`, `updatedAt` ni el slug (un retitulado no es un cambio de contenido: `docs/FECHAS_HONESTAS.md`). Commit separado `concesionaria-seo-ops: ctr <slug>`, con verify verde.
 
 ## 4) DECIDE (propuestas, no ejecutar)
 
@@ -51,4 +52,4 @@ Un mensaje **aparte** del de hyppo.io al canal `#hyppo-seo` (id `C0BRXEVBQ9Z`), 
 
 ## Guardrails (este repo)
 
-Nunca pushear con verify en rojo; no tocar `publishedAt`, slugs ni cuerpos de posts; no tocar `src/pages/`, `src/lib/`, componentes, `astro.config.mjs` ni `.github/`; no crear URLs nuevas; máximo 3 optimizaciones de CTR por corrida; jamás la Indexing API para páginas normales; nunca aflojar los chequeos de feed o de claims; fechas honestas; sin em-dash; jamás credenciales en commits ni en el output; Slack solo con contenido relevante.
+Nunca pushear con verify en rojo; no tocar `publishedAt`, `updatedAt`, slugs ni cuerpos de posts; no tocar `src/pages/`, `src/lib/`, componentes, `astro.config.mjs` ni `.github/`; no crear URLs nuevas; máximo 3 optimizaciones de CTR por corrida; jamás la Indexing API para páginas normales; nunca aflojar los chequeos de feed o de claims; fechas honestas (`docs/FECHAS_HONESTAS.md`; los candidatos se reportan, no se corrigen); sin em-dash; jamás credenciales en commits ni en el output; Slack solo con contenido relevante.

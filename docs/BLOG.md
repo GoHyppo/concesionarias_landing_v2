@@ -26,7 +26,7 @@ summary: 'La respuesta a la query en 40 a 60 palabras, sola, sin depender del re
 category: 'gestion-de-leads'
 author: 'nicolas-lew-deveali'
 publishedAt: 2026-11-10
-# updatedAt: 2026-12-01      ← solo si el contenido cambió de verdad
+# updatedAt: 2026-12-01      ← solo si el contenido cambió de verdad (docs/FECHAS_HONESTAS.md)
 image: '../../assets/blog/<slug>.webp'
 imageAlt: 'Qué se ve en la ilustración'
 keyTakeaways:

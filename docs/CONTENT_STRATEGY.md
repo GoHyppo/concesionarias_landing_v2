@@ -49,7 +49,7 @@ Español LATAM neutro con **tuteo** (tienes, puedes, pide), directo y concreto, 
 
 Decisión de Nico (2026-11-10): **no hay Doc de revisión**. Nico revisa los posts después de publicados, directamente en concesionaria.ai; la rutina deja la URL en vivo en su reporte.
 
-- Si Nico pide cambios sobre un post publicado, se hacen en una sesión: se edita el markdown, `updatedAt` pasa a la fecha real de la edición, `npm run verify` y commit `concesionaria-blog-edit: <slug>`.
+- Si Nico pide cambios sobre un post publicado, se hacen en una sesión: se edita el markdown, `updatedAt` pasa a la fecha real de la edición solo si el cambio es perceptible para el lector (no por typos, retitulados ni links; ver `docs/FECHAS_HONESTAS.md`), `npm run verify` y commit `concesionaria-blog-edit: <slug>`.
 - Si pide bajarlo: `draft: true` (el build lo despublica) y commit `concesionaria-blog-edit: <slug> (despublicado)`.
 - Por eso la vara de publicación es la del playbook y el gate: un post que no pasaría la revisión de Nico no se publica.
 

@@ -59,7 +59,7 @@ Contrato completo en `src/content/config.ts` (mismo contrato que hyppo.io):
 - `summary`: respuesta directa en 40-60 palabras. Es lo que citan los motores de respuesta.
 - `category`: `gestion-de-leads` | `whatsapp-e-ia` | `medicion-y-atribucion` | `gestion-comercial`.
 - `author`: `nicolas-lew-deveali` | `tomas-lagomarsino`.
-- `publishedAt`: fecha real. Nunca tandas con la misma fecha salvo el lanzamiento.
+- `publishedAt`: fecha real. Nunca tandas con la misma fecha salvo el lanzamiento. `updatedAt` solo si el contenido cambió de verdad; nunca simular novedad (ni fecha, ni `dateModified`, ni un año en title/meta): `docs/FECHAS_HONESTAS.md`.
 - `image` + `imageAlt`: hero 16:9 sin texto (prompt en `docs/BLOG.md`).
 - `keyTakeaways` (3-4), `faq` (3-4, respuestas de 40-80 palabras que se entienden solas), `related` (2-3), `cta`.
 
