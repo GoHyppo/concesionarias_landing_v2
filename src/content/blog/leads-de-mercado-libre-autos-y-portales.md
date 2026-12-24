@@ -5,11 +5,9 @@ description: 'Un lead de un portal de clasificados llega al CRM sin el aviso que
 summary: 'Un lead que llega desde Mercado Libre Autos o un portal de clasificados entra al CRM como un contacto nuevo, sin el aviso, el modelo ni el precio que originó la consulta. El vendedor tiene que reconstruir ese contexto antes de poder responder bien, y esa reconstrucción es la que retrasa la primera respuesta, no el volumen de leads en sí.'
 category: 'gestion-de-leads'
 author: 'nicolas-lew-deveali'
-publishedAt: 2026-12-21
-draft: true
-# PENDIENTE IMAGEN: Magnific en 0 creditos esta corrida (mismo techo de credito compartido documentado en hyppo_landing el 2026-12-21: simulate_cost confirma 15 creditos para gpt-2 1k/calidad low, "Not enough credits... Do not retry"). Imagen prevista una vez generada:
-# image: '../../assets/blog/leads-de-mercado-libre-autos-y-portales.webp'
-# imageAlt: 'Ilustración de una cinta transportadora vista de lado, llevando globos de chat hacia una ficha de cliente: la mayoría llega con una pequeña silueta de auto pegada al lado, pero uno viaja solo, y un brazo mecánico le acopla una silueta de auto desde un cajón aparte justo antes de que llegue'
+publishedAt: 2026-12-24
+image: '../../assets/blog/leads-de-mercado-libre-autos-y-portales.webp'
+imageAlt: 'Ilustración de una cinta transportadora vista de lado, llevando globos de chat hacia una ficha de cliente: la mayoría llega con una pequeña silueta de auto pegada al lado, pero uno viaja solo, y un brazo mecánico le acopla una silueta de auto desde un cajón aparte justo antes de que llegue'
 keyTakeaways:
   - 'Un portal de clasificados suele mandar el lead como nombre, teléfono y un mensaje genérico ("me interesa este auto"), sin el ID del aviso puntual que el comprador estaba mirando.'
   - 'Cada portal nuevo que sumás a tu estrategia de publicación multiplica el formato distinto de lead que alguien tiene que reconciliar a mano contra tu stock.'
